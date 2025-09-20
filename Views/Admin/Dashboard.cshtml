@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Panel de Administración";
+}
+
+<h2>👑 Bienvenida, @ViewBag.Nombre</h2>
+<p>Este es tu panel de administración.</p>
+
+<ul class="list-group">
+    <li class="list-group-item"><a asp-controller="Usuarios" asp-action="Index">👥 Gestionar Usuarios</a></li>
+    <li class="list-group-item"><a asp-controller="Categorias" asp-action="Index">📂 Categorías</a></li>
+    <li class="list-group-item"><a asp-controller="Productos" asp-action="Index">🛍️ Productos</a></li>
+    <li class="list-group-item"><a asp-controller="Pedidos" asp-action="Index">📦 Pedidos</a></li>
+    <li class="list-group-item"><a asp-controller="Configuracion" asp-action="Index">⚙️ Configuración</a></li>
+</ul>

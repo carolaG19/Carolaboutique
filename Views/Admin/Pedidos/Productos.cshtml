@@ -1,0 +1,32 @@
+@model List<CarolABoutique.Models.Producto>
+
+@{
+    ViewData["Title"] = "Gestión de Productos";
+}
+
+<h2>🛍️ Productos disponibles</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-warning">No hay productos registrados.</div>
+}
+else
+{
+    <div class="row">
+        @foreach (var producto in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="@producto.Imagen_Url" class="card-img-top" alt="@producto.Nombre" />
+                    <div class="card-body">
+                        <h5 class="card-title">@producto.Nombre</h5>
+                        <p class="card-text">@producto.Descripcion</p>
+                        <p class="card-text"><strong>Precio:</strong> C$@producto.Precio</p>
+                        <p class="card-text"><strong>Stock:</strong> @producto.Stock unidades</p>
+                        <button class="btn btn-primary">Agregar al pedido</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

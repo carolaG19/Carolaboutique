@@ -1,0 +1,21 @@
+@model List<CarolABoutique.Models.Categoria>
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+<h2>📂 Categorías disponibles</h2>
+
+<div class="row">
+    @foreach (var categoria in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@categoria.Nombre</h5>
+                    <p class="card-text">@categoria.Descripcion</p>
+                    <a asp-action="ProductosPorCategoria" asp-route-id="@categoria.IdCategoria" class="btn btn-primary">Ver productos</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

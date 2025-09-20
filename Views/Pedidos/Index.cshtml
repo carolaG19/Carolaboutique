@@ -1,0 +1,43 @@
+@model List<CarolABoutique.Models.Pedido>
+@{
+    ViewData["Title"] = "Gestión de Pedidos";
+}
+
+<h2>📦 Pedidos</h2>
+
+<form asp-action="Crear" method="post" class="mb-4">
+    <div class="row">
+        <div class="col-md-3"><input name="idUsuario" type="number" class="form-control" placeholder="ID Usuario" required /></div>
+        <div class="col-md-5"><input name="estado" class="form-control" placeholder="Estado del pedido" required /></div>
+        <div class="col-md-4"><button type="submit" class="btn btn-success w-100">Agregar Pedido</button></div>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID Pedido</th>
+            <th>ID Usuario</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.IdPedido</td>
+                <td>@p.IdUsuario</td>
+                <td>@p.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@p.Estado</td>
+                <td>
+                    <form asp-action="Eliminar" method="post">
+                        <input type="hidden" name="id" value="@p.IdPedido" />
+                        <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

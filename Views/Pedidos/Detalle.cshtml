@@ -1,0 +1,18 @@
+@model CarolABoutique.Models.Pedido
+
+@{
+    ViewData["Title"] = "Detalle del Pedido";
+}
+
+<h2 class="mb-4">Detalle del Pedido</h2>
+
+<div class="card">
+    <div class="card-body">
+        <p><strong>ID del Pedido:</strong> @Model.IdPedido</p>
+        <p><strong>ID del Usuario:</strong> @Model.IdUsuario</p>
+        <p><strong>Fecha:</strong> @Model.Fecha.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Estado:</strong> @Model.Estado</p>
+    </div>
+</div>
+
+<a href="@Url.Action("Index", "Pedidos")" class="btn btn-secondary mt-3">Volver al listado</a>

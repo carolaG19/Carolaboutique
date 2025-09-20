@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Realizar Pedido";
+}
+
+<h2>🛒 Realizar Pedido</h2>
+
+<form asp-action="Realizar" method="post" class="mb-4">
+    <div class="row">
+        <div class="col-md-4">
+            <input name="idProducto" type="number" class="form-control" placeholder="ID del producto" required />
+        </div>
+        <div class="col-md-4">
+            <input name="cantidad" type="number" class="form-control" placeholder="Cantidad" required />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary w-100">Confirmar Pedido</button>
+        </div>
+    </div>
+</form>

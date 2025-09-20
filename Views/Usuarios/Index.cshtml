@@ -1,0 +1,77 @@
+@model List<CarolABoutique.Models.Usuario>
+@{
+    ViewData["Title"] = "Lista de Usuarios";
+}
+
+<h2 class="mb-4">👥 Usuarios Registrados</h2>
+
+<!-- Formulario para agregar nuevo usuario -->
+<form asp-action="Crear" method="post" class="mb-4">
+    <div class="row">
+        <div class="col-md-2">
+            <input name="nombre" class="form-control" placeholder="Nombre" required />
+        </div>
+        <div class="col-md-2">
+            <input name="correo" class="form-control" placeholder="Correo" required />
+        </div>
+        <div class="col-md-2">
+            <input name="contrasena" class="form-control" placeholder="Contraseña" required />
+        </div>
+        <div class="col-md-2">
+            <select name="rol" class="form-control" required>
+                <option value="admin">Admin</option>
+                <option value="empleado">Empleado</option>
+                <option value="cliente">Cliente</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">Agregar Usuario</button>
+        </div>
+    </div>
+</form>
+
+<!-- Tabla de usuarios con edición y eliminación -->
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Fecha de Registro</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in Model)
+        {
+            <tr>
+                <form asp-action="Editar" method="post">
+                    <td>@usuario.IdUsuario</td>
+                    <td>
+                        <input name="nombre" value="@usuario.Nombre" class="form-control" />
+                    </td>
+                    <td>
+                        <input name="correo" value="@usuario.Correo" class="form-control" />
+                    </td>
+                    <td>
+                        <select name="rol" class="form-control">
+                            <option value="admin" selected="@(usuario.Rol == "admin")">Admin</option>
+                            <option value="empleado" selected="@(usuario.Rol == "empleado")">Empleado</option>
+                            <option value="cliente" selected="@(usuario.Rol == "cliente")">Cliente</option>
+                        </select>
+                    </td>
+                    <td>@usuario.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="d-flex gap-2">
+                        <input type="hidden" name="idUsuario" value="@usuario.IdUsuario" />
+                        <button type="submit" class="btn btn-primary btn-sm">Guardar</button>
+                        <form asp-action="Eliminar" method="post">
+                            <input type="hidden" name="id" value="@usuario.IdUsuario" />
+                            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                        </form>
+                    </td>
+                </form>
+            </tr>
+        }
+    </tbody>
+</table>

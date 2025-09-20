@@ -1,0 +1,35 @@
+@model List<CarolABoutique.Models.Categoria>
+@{
+    ViewData["Title"] = "Gestión de Categorías";
+}
+
+<h2>📁 Categorías</h2>
+
+<form asp-action="Crear" method="post" class="mb-4">
+    <div class="row">
+        <div class="col-md-4"><input name="nombre" class="form-control" placeholder="Nombre" required /></div>
+        <div class="col-md-6"><input name="descripcion" class="form-control" placeholder="Descripción" required /></div>
+        <div class="col-md-2"><button type="submit" class="btn btn-success w-100">Agregar</button></div>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr><th>Nombre</th><th>Descripción</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Nombre</td>
+                <td>@c.Descripcion</td>
+                <td>
+                    <form asp-action="Eliminar" method="post">
+                        <input type="hidden" name="id" value="@c.IdCategoria" />
+                        <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
